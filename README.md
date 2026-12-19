@@ -1,20 +1,28 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Kółko i krzyżyk
 
-# Run and deploy your AI Studio app
+Gra w kółko i krzyżyk w React + TypeScript + Tailwind CSS (Vite).
 
-This contains everything you need to run your app locally.
+## Funkcje
 
-View your app in AI Studio: https://ai.studio/apps/drive/13rd316KCTi9utmr3aDE7Q8cFx6nufumr
+- tryb dla dwóch graczy na jednym urządzeniu oraz gra z komputerem (poziom łatwy lub trudny, trudny nie przegrywa),
+- licznik wyników (X, O, remisy) zapisywany w przeglądarce,
+- cofanie ruchu, podświetlenie zwycięskiej linii, wynik pod planszą bez zasłaniania gry,
+- obsługa klawiatury: `1`–`9` stawia znak, `U` lub `Ctrl+Z` cofa ruch, `N` zaczyna nową grę,
+- etykiety dla czytników ekranu i ograniczenie animacji przy `prefers-reduced-motion`.
 
-## Run Locally
+## Uruchomienie
 
-**Prerequisites:**  Node.js
+Wymagany Node.js 20+.
 
+```bash
+npm install
+npm run dev      # serwer deweloperski na http://localhost:3000
+npm test         # testy logiki gry (Vitest)
+npm run build    # sprawdzenie typów i build produkcyjny do dist/
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Struktura
+
+- `App.tsx` – stan gry, tryby, skróty klawiszowe,
+- `components/` – plansza, pole, tablica wyników, komunikat o wyniku,
+- `lib/game.ts` – logika gry i ruchy komputera (minimax), testy w `lib/game.test.ts`.
