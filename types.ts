@@ -8,10 +8,10 @@ export interface WinState {
   line: number[] | null;
 }
 
-export interface GameState {
-  history: SquareValue[][];
-  stepNumber: number;
-  xIsNext: boolean;
-  status: GameStatus;
-  winState: WinState;
+export type GameMode = 'pvp' | 'cpu';
+
+export interface Score {
+  X: number;
+  O: number;
+  draws: number;
 }
