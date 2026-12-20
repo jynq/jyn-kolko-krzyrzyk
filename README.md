@@ -10,6 +10,17 @@ Gra w kółko i krzyżyk w React + TypeScript + Tailwind CSS (Vite).
 - obsługa klawiatury: `1`–`9` stawia znak, `U` lub `Ctrl+Z` cofa ruch, `N` zaczyna nową grę,
 - etykiety dla czytników ekranu i ograniczenie animacji przy `prefers-reduced-motion`.
 
+## Zagraj online i zainstaluj
+
+Gra jest publikowana na GitHub Pages: https://jynq.github.io/jyn-kolko-krzyrzyk/
+
+To aplikacja PWA, więc można ją zainstalować i grać bez internetu:
+
+- Android / Chrome / Edge: menu przeglądarki → „Zainstaluj aplikację” (lub ikona instalacji w pasku adresu),
+- iPhone / iPad (Safari): Udostępnij → „Do ekranu początkowego”.
+
+Każdy push na `main` buduje i wdraża grę automatycznie (`.github/workflows/deploy.yml`).
+
 ## Uruchomienie
 
 Wymagany Node.js 20+.
