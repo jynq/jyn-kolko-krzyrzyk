@@ -7,7 +7,7 @@ Gra w kółko i krzyżyk w React + TypeScript + Tailwind CSS (Vite).
 - tryb dla dwóch graczy na jednym urządzeniu oraz gra z komputerem (poziom łatwy lub trudny, trudny nie przegrywa),
 - licznik wyników (X, O, remisy) zapisywany w przeglądarce,
 - cofanie ruchu, podświetlenie zwycięskiej linii, wynik pod planszą bez zasłaniania gry,
-- obsługa klawiatury: `1`–`9` stawia znak, `U` lub `Ctrl+Z` cofa ruch, `N` zaczyna nową grę,
+- obsługa klawiatury: `1`–`9` stawia znak, `U` lub `Ctrl+Z` / `Cmd+Z` cofa ruch, `N` zaczyna nową grę,
 - etykiety dla czytników ekranu i ograniczenie animacji przy `prefers-reduced-motion`.
 
 ## Zagraj online i zainstaluj
@@ -23,12 +23,12 @@ Każdy push na `main` buduje i wdraża grę automatycznie (`.github/workflows/de
 
 ## Uruchomienie
 
-Wymagany Node.js 20+.
+Wymagany Node.js 22.12+.
 
 ```bash
 npm install
 npm run dev      # serwer deweloperski na http://localhost:3000
-npm test         # testy logiki gry (Vitest)
+npm test         # testy (Vitest)
 npm run build    # sprawdzenie typów i build produkcyjny do dist/
 ```
 

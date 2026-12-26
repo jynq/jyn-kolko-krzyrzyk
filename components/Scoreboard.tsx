@@ -3,7 +3,6 @@ import { Player, Score } from '../types';
 
 interface ScoreboardProps {
   score: Score;
-  /** Player whose turn it is, or null when the game is over. */
   activePlayer: Player | null;
   labels: Record<Player, string>;
 }
@@ -20,17 +19,17 @@ const Scoreboard: React.FC<ScoreboardProps> = ({ score, activePlayer, labels }) 
         }`}
         aria-current={active ? 'true' : undefined}
       >
-        <p className={`text-xs font-semibold truncate ${active ? color : 'text-slate-500'}`}>{labels[player]}</p>
+        <p className={`text-xs font-semibold truncate ${active ? color : 'text-slate-400'}`}>{labels[player]}</p>
         <p className={`text-2xl font-black tabular-nums ${color}`}>{score[player]}</p>
       </div>
     );
   };
 
   return (
-    <div className="w-full flex gap-2" aria-label="Wynik">
+    <div className="w-full flex gap-2" role="group" aria-label="Wynik">
       {card('X')}
       <div className="w-20 rounded-xl border border-slate-800 bg-slate-900 px-2 py-2 text-center">
-        <p className="text-xs font-semibold text-slate-500">Remisy</p>
+        <p className="text-xs font-semibold text-slate-400">Remisy</p>
         <p className="text-2xl font-black tabular-nums text-slate-300">{score.draws}</p>
       </div>
       {card('O')}
