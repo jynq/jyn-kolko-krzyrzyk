@@ -1,15 +1,12 @@
 /// <reference types="vitest/config" />
-import path from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// GitHub Pages serwuje stronę pod /<nazwa-repo>/, więc build potrzebuje tej ścieżki bazowej.
-const PAGES_BASE = '/jyn-kolko-krzyrzyk/';
-
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? PAGES_BASE : '/',
+export default defineConfig({
+  // Relative paths work both on a custom domain and under /<repo>/ on github.io.
+  base: './',
   server: {
     port: 3000,
     host: '0.0.0.0',
@@ -37,7 +34,6 @@ export default defineConfig(({ command }) => ({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png}'],
-        // Czcionka Inter z Google Fonts, żeby gra wyglądała tak samo offline.
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,
@@ -52,12 +48,7 @@ export default defineConfig(({ command }) => ({
       },
     }),
   ],
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, '.'),
-    },
-  },
   test: {
     environment: 'node',
   },
-}));
+});

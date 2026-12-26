@@ -1,11 +1,19 @@
 import { useEffect, useState } from 'react';
 
-/** useState that is saved in localStorage, so settings and score survive a reload. */
-export function usePersistentState<T>(key: string, initial: T) {
+export const parseStored = <T>(raw: string | null, isValid: (value: unknown) => value is T, fallback: T): T => {
+  if (raw === null) return fallback;
+  try {
+    const value: unknown = JSON.parse(raw);
+    return isValid(value) ? value : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+export function usePersistentState<T>(key: string, initial: T, isValid: (value: unknown) => value is T) {
   const [value, setValue] = useState<T>(() => {
     try {
-      const raw = window.localStorage.getItem(key);
-      return raw !== null ? (JSON.parse(raw) as T) : initial;
+      return parseStored(window.localStorage.getItem(key), isValid, initial);
     } catch {
       return initial;
     }

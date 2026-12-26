@@ -9,10 +9,6 @@ interface ResultBannerProps {
   onPlayAgain: () => void;
 }
 
-/**
- * Shown under the board when a game ends. Unlike a full-screen modal it keeps
- * the final board visible, so players can see how the game was won.
- */
 const ResultBanner: React.FC<ResultBannerProps> = ({ status, winner, mode, onPlayAgain }) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -24,10 +20,10 @@ const ResultBanner: React.FC<ResultBannerProps> = ({ status, winner, mode, onPla
 
   const cpuWon = mode === 'cpu' && winner === 'O';
   const title =
-    status === 'DRAW' ? 'Remis!' : cpuWon ? 'Komputer wygrywa' : mode === 'cpu' ? 'Wygrałeś!' : `Wygrywa ${winner}!`;
+    status === 'DRAW' ? 'Remis!' : cpuWon ? 'Komputer wygrywa' : mode === 'cpu' ? 'Wygrywasz!' : `Wygrywa ${winner}!`;
   const subtitle =
     status === 'DRAW'
-      ? 'Nikt nie dał się pokonać. Spróbujcie jeszcze raz.'
+      ? 'Nikt nie dał się pokonać. Czas na rewanż!'
       : cpuWon
         ? 'Tym razem się nie udało. Spróbuj ponownie!'
         : 'Gratulacje, świetna gra!';
@@ -53,7 +49,7 @@ const ResultBanner: React.FC<ResultBannerProps> = ({ status, winner, mode, onPla
         ref={buttonRef}
         type="button"
         onClick={onPlayAgain}
-        className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold transition-all shadow-lg active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-400/60"
+        className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold transition-all shadow-lg active:scale-95 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-indigo-400/60"
       >
         <RotateCcw className="w-4 h-4" aria-hidden />
         Jeszcze raz

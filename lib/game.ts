@@ -1,4 +1,4 @@
-import { Player, SquareValue, WinState } from '../types';
+import { Difficulty, Player, SquareValue, WinState } from '../types';
 
 export const WINNING_LINES: readonly (readonly [number, number, number])[] = [
   [0, 1, 2],
@@ -10,6 +10,8 @@ export const WINNING_LINES: readonly (readonly [number, number, number])[] = [
   [0, 4, 8],
   [2, 4, 6],
 ];
+
+const EASY_RANDOM_MOVE_CHANCE = 0.6;
 
 export const emptyBoard = (): SquareValue[] => Array(9).fill(null);
 
@@ -26,7 +28,6 @@ export const calculateWinner = (squares: SquareValue[]): WinState => {
 export const isDraw = (squares: SquareValue[]): boolean =>
   !calculateWinner(squares).winner && squares.every((s) => s !== null);
 
-/** X always starts, so the player to move follows from the number of marks. */
 export const nextPlayer = (squares: SquareValue[]): Player =>
   squares.filter(Boolean).length % 2 === 0 ? 'X' : 'O';
 
@@ -49,7 +50,6 @@ const minimax = (squares: SquareValue[], me: Player, turn: Player, depth: number
   return turn === me ? Math.max(...scores) : Math.min(...scores);
 };
 
-/** Best move for `me` (perfect play). Returns -1 when the board is full or decided. */
 export const bestMove = (squares: SquareValue[], me: Player): number => {
   if (calculateWinner(squares).winner) return -1;
   const moves = emptyIndexes(squares);
@@ -67,9 +67,6 @@ export const bestMove = (squares: SquareValue[], me: Player): number => {
   return best;
 };
 
-export type Difficulty = 'easy' | 'hard';
-
-/** Easy mode plays a random move most of the time, so it can be beaten. */
 export const computerMove = (
   squares: SquareValue[],
   me: Player,
@@ -78,7 +75,7 @@ export const computerMove = (
 ): number => {
   const moves = emptyIndexes(squares);
   if (moves.length === 0 || calculateWinner(squares).winner) return -1;
-  if (difficulty === 'easy' && random() < 0.6) {
+  if (difficulty === 'easy' && random() < EASY_RANDOM_MOVE_CHANCE) {
     return moves[Math.floor(random() * moves.length)];
   }
   return bestMove(squares, me);

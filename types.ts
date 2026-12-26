@@ -10,6 +10,8 @@ export interface WinState {
 
 export type GameMode = 'pvp' | 'cpu';
 
+export type Difficulty = 'easy' | 'hard';
+
 export interface Score {
   X: number;
   O: number;

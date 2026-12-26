@@ -41,7 +41,7 @@ const Square: React.FC<SquareProps> = ({
         group relative aspect-square w-full rounded-2xl border-2
         flex items-center justify-center
         transition-all duration-200
-        focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-400/60
+        focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-indigo-400/60
         ${
           isWinningSquare
             ? 'border-emerald-400 bg-emerald-500/15 shadow-[0_0_24px_rgba(52,211,153,0.45)]'
@@ -51,7 +51,7 @@ const Square: React.FC<SquareProps> = ({
         ${isDimmed ? 'opacity-40' : ''}
       `}
       onClick={onClick}
-      disabled={disabled}
+      aria-disabled={disabled}
       aria-label={label}
     >
       {value ? (
