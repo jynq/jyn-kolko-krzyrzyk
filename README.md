@@ -12,7 +12,7 @@ Gra w kółko i krzyżyk w React + TypeScript + Tailwind CSS (Vite).
 
 ## Zagraj online i zainstaluj
 
-Gra jest publikowana na GitHub Pages: https://jynq.github.io/jyn-kolko-krzyrzyk/
+Gra jest publikowana na GitHub Pages: https://kolko-krzyzyk.jyn.com.pl/
 
 To aplikacja PWA, więc można ją zainstalować i grać bez internetu:
 
